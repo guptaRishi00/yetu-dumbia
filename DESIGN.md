@@ -86,6 +86,10 @@ Dials: variance 7, motion 7, density 3.
   Lightning, BatteryLow, CloudRain, ArrowCounterClockwise), Program framework steps (a photo per step, see
   Photo cards; no "Step N of 5", the path line shows position), myth cards (turn hint ArrowsClockwise).
   "Week 1-8" and the quiz's "Question N of 4" are content / progress and stay.
+- Images never use Vercel's optimiser (2026-12-01, same fix as Softexedge): `lib/imageLoader.ts` is the
+  next/image loader. Wix and Unsplash resize on their own CDNs; local rasters must be in its `BUILT` set with
+  WebP sizes committed in `public/_img/<path>.<w>.webp` (384/640/1080; only the logo today), otherwise they
+  are served as is. Never set `images.unoptimized` (phones would get full-size originals).
 - Content lives in `lib/site.ts`. Program copy there is PLACEHOLDER until Yetu sends the real course.
 
 ## Motion (GSAP + Lenis, `components/motion/`)
