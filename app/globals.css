@@ -1,26 +1,375 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Yetu Dumbia design tokens. Rules for using them live in DESIGN.md.
+ * Palette after talkspace.com (user, 2026-11-30): a calm green-teal (#005c65) for type,
+ * buttons and dark bands, a mint wash, butter and soft pastel cards, mint as the accent on teal.
+ * Roles: ink = text, tide = the brand teal (the one accent: buttons, links, highlights),
+ * deep = dark teal bands, aqua = mint highlight on deep bands only, mist/blush/butter = light
+ * band tints, rose/sky/aqua/butter/blush = pastel card fills (ink text on all of them).
+ * The hero's own code was left as it was; it picks these up through the shared tokens.
+ */
+@theme {
+  --color-ink: #17292b;
+  --color-slate: #4f6366; /* secondary text, 6.2:1 on paper; use ink/80 on pastel cards */
+  --color-paper: #fbfcfc;
+  --color-mist: #e1f0ee; /* mint wash */
+  --color-blush: #fad9ce; /* peach */
+  --color-butter: #fdffdd;
+  --color-rose: #ffb8b2;
+  --color-sky: #b9ddff;
+  --color-tide: #005c65; /* 7.7:1 with white */
+  --color-tide-bright: #007a85; /* focus rings, 5.1:1 */
+  --color-deep: #00474e;
+  --color-deep-raised: #00555d;
+  --color-abyss: #00363c; /* footer: one step darker than deep, so a deep closing band and the footer don't merge */
+  --color-aqua: #9deab2; /* mint: accent on deep (7.3:1) and a pastel card fill */
+  --color-foam: #b5ddd6; /* secondary text on deep, 7:1 */
+
+  --font-display: var(--font-bricolage), "Segoe UI", system-ui, sans-serif;
+  --font-sans: var(--font-figtree), "Segoe UI", system-ui, sans-serif;
+
+  /* One radius system, squared off (user, 2026-11-30): media and cards 6px, buttons and fields 4px.
+     Applies on every page through these tokens. The hero photos keep their own rounded frames
+     (Home arch, Program 28px). */
+  --radius-media: 6px;
+  --radius-card: 6px;
+  --radius-field: 4px;
+  --radius-button: 4px;
+
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Lenis does the smoothing; native smooth scrolling would fight it. */
+html.lenis {
+  scroll-behavior: auto;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: var(--color-tide);
+  color: var(--color-paper);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-tide-bright);
+  outline-offset: 3px;
+}
+.on-deep :focus-visible {
+  outline-color: var(--color-aqua);
+}
+
+/* ---------- Layout ---------- */
+
+/* Side gutter shared by every section and the navbar (20 / 32 / 48px), as on our other sites. */
+:root {
+  --gutter: 1.25rem;
+}
+@media (width >= 48rem) {
+  :root {
+    --gutter: 2rem;
+  }
+}
+@media (width >= 80rem) {
+  :root {
+    --gutter: 3rem;
+  }
+}
+
+/* Every section's content box: edge to edge, gutters only (no max-width cap, as on
+   Softexedge and La Johri). Long text keeps its own max-width. */
+@utility shell {
+  width: 100%;
+  padding-inline: var(--gutter);
+}
+
+/*
+ * Image heroes (Home, About, Program): a full screen on desktop with the content centred
+ * between the floating header and the fold. Phones stack, so they size to content.
+ */
+:root {
+  --hero-top: clamp(8rem, 22dvh, 12rem);
+}
+
+@utility hero-screen {
+  padding-top: 7.5rem;
+  padding-bottom: 4.5rem;
+  @media (width >= 64rem) {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100dvh;
+    /* Navbar ends at 80px (64px once scrolled): ~110px of clear space above the hero on a ~867px-tall screen
+       (user, 2026-11-30: 128px was a touch much); less on short screens so the CTAs stay above the fold. */
+    padding-top: var(--hero-top);
+    padding-bottom: 1.5rem;
+  }
+}
+
+/*
+ * The hero photo frame on desktop (with `lg:aspect-[7/8]`): as tall as the screen leaves
+ * under the hero padding (--hero-top + 1.5rem), so it never runs past the fold. Capped at 40vw so
+ * both CTAs stay on one row at 1024px. (Turbopack can serve this file one edit behind; after
+ * changing it, check computed styles in the browser.)
+ */
+@utility hero-frame {
+  @media (width >= 64rem) {
+    /* --frame-ratio = the frame aspect (width / height): 7/8 unless the hero overrides it. */
+    --hero-frame-w: min(calc((100dvh - var(--hero-top) - 1.5rem) * var(--frame-ratio, 0.875)), 40vw, 44rem);
+    width: var(--hero-frame-w);
+  }
+  @media (width >= 80rem) {
+    --hero-frame-w: min(calc((100dvh - var(--hero-top) - 1.5rem) * var(--frame-ratio, 0.875)), 44vw, 52rem);
+  }
+}
+
+/* ---------- Type ---------- */
+
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+  font-variation-settings: "opsz" 96;
+}
+
+/* Section headings: one size everywhere. */
+@utility h-section {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  font-variation-settings: "opsz" 96;
+  font-size: clamp(2.25rem, 4.6vw, 4rem);
+  text-wrap: balance;
+}
+
+@utility lede {
+  font-size: clamp(1.125rem, 1.4vw, 1.3rem);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+/* Small label above a heading. Rationed: see DESIGN.md. */
+@utility eyebrow {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+/* The highlighted word(s) in a heading: the accent on light, aqua on deep. */
+@utility mark {
+  color: var(--color-tide);
+}
+.on-deep .mark {
+  color: var(--color-aqua);
+}
+
+/* ---------- Buttons (rectangles, 4px corners) ---------- */
+
+@utility btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  white-space: nowrap;
+  border-radius: var(--radius-button);
+  padding: 1rem 1.65rem;
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    color 0.4s var(--ease-out-soft),
+    background-color 0.4s var(--ease-out-soft),
+    border-color 0.4s var(--ease-out-soft),
+    transform 0.2s var(--ease-out-soft);
+  &:active {
+    transform: scale(0.97);
+  }
+  /* A fill that rises from below on hover. */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    transform: translateY(101%);
+    transition: transform 0.5s var(--ease-out-soft);
+  }
+  &:hover::before {
+    transform: translateY(0);
+  }
+}
+
+@utility btn-primary {
+  background: var(--color-tide);
+  color: var(--color-paper);
+  &::before {
+    background: var(--color-deep);
+  }
+}
+
+@utility btn-ghost {
+  border: 1.5px solid currentColor;
+  color: var(--color-ink);
+  &::before {
+    background: var(--color-ink);
+  }
+  &:hover {
+    color: var(--color-paper);
+    border-color: var(--color-ink);
+  }
+}
+
+/* On deep bands: aqua button with deep text (11.9:1). */
+@utility btn-aqua {
+  background: var(--color-aqua);
+  color: var(--color-deep);
+  &::before {
+    background: var(--color-paper);
+  }
+}
+
+@utility btn-ghost-light {
+  border: 1.5px solid rgb(255 255 255 / 0.55);
+  color: var(--color-paper);
+  &::before {
+    background: var(--color-paper);
+  }
+  &:hover {
+    color: var(--color-deep);
+    border-color: var(--color-paper);
+  }
+}
+
+/* Arrow inside a button or link nudges on hover. */
+.arrow-nudge {
+  transition: transform 0.45s var(--ease-out-soft);
+}
+:is(a, button):hover .arrow-nudge {
+  transform: translateX(4px);
+}
+
+/* Underline that draws from the left. */
+@utility link-draw {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1.5px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.5s var(--ease-out-soft);
+  &:hover,
+  &[aria-current="page"] {
+    background-size: 100% 1.5px;
+  }
+}
+
+/*
+ * Navbar link hover (user, 2026-12-01): each letter rolls up, staggered left to right, and its
+ * teal copy (a text-shadow one line below) rolls in. Transform only; the clip box is one line tall.
+ * Reduced motion: no roll, the link just turns teal.
+ */
+.nav-roll {
+  display: inline-flex;
+  height: 1.3em;
+  overflow: hidden;
+  line-height: 1.3;
+}
+.nav-roll > span {
+  display: inline-block;
+  white-space: pre;
+  text-shadow: 0 1.3em 0 var(--color-tide);
+  transition: transform 0.5s var(--ease-out-soft);
+  transition-delay: calc(var(--i, 0) * 18ms);
+}
+a:hover > .nav-roll > span,
+a:focus-visible > .nav-roll > span {
+  transform: translateY(-1.3em);
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-roll > span {
+    transition: none;
+  }
+  a:hover > .nav-roll > span,
+  a:focus-visible > .nav-roll > span {
+    transform: none;
+    color: var(--color-tide);
+  }
+}
+
+/* ---------- Motion ---------- */
+
+/*
+ * Elements GSAP reveals start hidden only while JS is running and motion is allowed
+ * (layout.tsx sets `js` before paint). Without JS, with reduced motion, or if the motion
+ * layer never starts (`motion-failed`, set after 4s), they are simply visible.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  html.js:not(.motion-failed) [data-reveal] {
+    opacity: 0;
+  }
+  html.js:not(.motion-failed) [data-line] > span {
+    transform: translateY(110%);
+  }
+  /* Home hero: the portrait opens upwards and the seal spins in (Hero.tsx). */
+  html.js:not(.motion-failed) [data-hero-frame] {
+    clip-path: inset(100% 0% 0% 0% round 999px 999px 28px 28px);
+  }
+  html.js:not(.motion-failed) [data-hero-seal] {
+    opacity: 0;
+  }
+}
+
+/* Masked line: a heading line that rises out of its own clip box. */
+[data-line] {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+[data-line] > span {
+  display: block;
+}
+
+/* The one marquee on the home page (testimonials). Pauses on hover/focus and for reduced motion. */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee 70s linear infinite;
+}
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+/* Soft grain over the whole page: fixed, never on a scrolling element. */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
