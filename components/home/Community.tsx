@@ -22,7 +22,7 @@ export function Community() {
           </p>
           <div data-reveal className="mt-10">
             <Magnetic>
-              <BookButton tone="aqua" />
+              <BookButton tone="cyan" />
             </Magnetic>
           </div>
         </Reveal>

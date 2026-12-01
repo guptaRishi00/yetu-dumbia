@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { Parallax } from "@/components/motion/Parallax";
 import { Line, Reveal } from "@/components/motion/Reveal";
 import { BookButton, LinkButton } from "@/components/site/Buttons";
 import { Check } from "@/components/site/Icons";
@@ -14,15 +13,15 @@ const facts = [
 
 /**
  * About hero after talkspace.com's homepage hero (user, 2026-11-30): a split screen. The left
- * half is a mint panel holding the greeting, a short checklist and the two actions; the right
- * half is her seated portrait, edge to edge. Phones: the panel, then the photo under it.
- * Entrance: heading lines rise, the rest fades up (waits for the page curtain). The portrait
- * drifts inside its half on scroll.
+ * half is a pale cyan panel holding the greeting, a short checklist and the two actions; the right
+ * half is her whole seated portrait, fitted and sitting on the bottom edge. Phones: the panel, then the photo under it.
+ * Entrance: heading lines rise, the rest fades up (waits for the page curtain). The portrait stays
+ * still (no parallax): it sits on the bottom edge, and a drift would lift it off.
  */
 export function AboutHero() {
   return (
     <section aria-labelledby="about-title" className="grid lg:min-h-[100dvh] lg:grid-cols-2">
-      <div className="flex items-center bg-aqua px-[var(--gutter)] pt-32 pb-16 lg:pt-28 lg:pr-16 lg:pb-10 xl:pr-24">
+      <div className="flex items-center bg-ice px-[var(--gutter)] pt-32 pb-16 lg:pt-28 lg:pr-16 lg:pb-10 xl:pr-24">
         <Reveal immediate>
           <p data-reveal className="eyebrow text-tide">
             About Yetu
@@ -51,17 +50,19 @@ export function AboutHero() {
         </Reveal>
       </div>
 
+      {/* The whole seated cut-out (800x1012 source), fitted inside the half and sitting on its bottom edge,
+          below the navbar (user, 2026-12-01: cropped to fill, the face was huge and upscaled past the source). */}
       <div className="relative min-h-[32rem] overflow-hidden bg-mist md:min-h-[40rem] lg:min-h-0">
-        <Parallax amount={6}>
+        <div className="absolute inset-x-0 top-10 bottom-0 lg:top-28">
           <Image
-            src={wix(photos.portraitSeated.id, 1400, 1600, "t")}
+            src={wix(photos.portraitSeated.id, 800, 1012)}
             alt={photos.portraitSeated.alt}
             fill
             preload
-            sizes="(min-width: 1024px) 50vw, 100vw"
-            className="object-cover object-top"
+            sizes="(min-width: 1024px) 45vw, 90vw"
+            className="object-contain object-bottom"
           />
-        </Parallax>
+        </div>
       </div>
     </section>
   );

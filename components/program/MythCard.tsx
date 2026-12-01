@@ -39,7 +39,7 @@ export function MythCard({ myth, reality }: { myth: string; reality: string }) {
         </span>
 
         <span className={`${face} bg-tide text-paper ${FLIP}`}>
-          <span className="flex items-center justify-between text-sm font-semibold text-aqua">
+          <span className="flex items-center justify-between text-sm font-semibold text-cyan">
             <span className="inline-flex items-center gap-2">
               <Check className="text-base" />
               Reality

@@ -23,7 +23,7 @@ export function AboutCta() {
         </p>
 
         <div className="mt-14 grid w-full max-w-[64rem] gap-5 text-left md:grid-cols-2">
-          <div data-reveal className="flex flex-col items-start rounded-[var(--radius-card)] bg-rose p-8 md:p-10">
+          <div data-reveal className="flex flex-col items-start rounded-[var(--radius-card)] bg-butter p-8 ring-1 ring-ink/10 md:p-10">
             <h3 className="display text-[clamp(1.75rem,2.6vw,2.25rem)] leading-tight text-ink">Talk with Yetu</h3>
             <p className="mt-3 mb-8 max-w-[26rem] text-lg text-ink/80">
               A free discovery call: share where you are and leave with a clear next step.
@@ -34,7 +34,7 @@ export function AboutCta() {
               </Magnetic>
             </div>
           </div>
-          <div data-reveal className="flex flex-col items-start rounded-[var(--radius-card)] bg-sky p-8 md:p-10">
+          <div data-reveal className="flex flex-col items-start rounded-[var(--radius-card)] bg-ice p-8 md:p-10">
             <h3 className="display text-[clamp(1.75rem,2.6vw,2.25rem)] leading-tight text-ink">Start the program</h3>
             <p className="mt-3 mb-8 max-w-[26rem] text-lg text-ink/80">
               {program.name}: {program.tagline}

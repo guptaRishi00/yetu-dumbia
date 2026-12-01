@@ -82,7 +82,7 @@ export function Cycle() {
                   <Image src={`${cyclePhotos[i]}?w=900&q=75&auto=format&fit=crop`} alt="" fill sizes="(min-width: 1024px) 20vw, 100vw" className="-z-20 object-cover" />
                   <div
                     aria-hidden="true"
-                    className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,var(--color-aqua)_0%,rgb(157_234_178/0.92)_30%,rgb(157_234_178/0)_72%)]"
+                    className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,var(--color-ice)_0%,rgb(196_245_248/0.92)_30%,rgb(196_245_248/0)_72%)]"
                   />
                   <div className="flex items-end justify-between gap-4 p-6 md:p-7">
                     <div>

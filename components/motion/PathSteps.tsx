@@ -47,14 +47,14 @@ export function PathSteps({ steps, tone = "light" }: { steps: readonly Step[]; t
       <span
         aria-hidden="true"
         data-path-fill
-        className={`absolute top-3 bottom-3 left-[11px] w-0.5 origin-top ${deep ? "bg-aqua" : "bg-tide"}`}
+        className={`absolute top-3 bottom-3 left-[11px] w-0.5 origin-top ${deep ? "bg-cyan" : "bg-tide"}`}
       />
       {steps.map((s) => (
         <li key={s.title} data-step className="relative grid grid-cols-[24px_1fr] gap-6 pb-14 last:pb-0 md:gap-10 md:pb-20">
           <span
             data-dot
             aria-hidden="true"
-            className={`relative mt-2 size-6 rounded-full border-2 ${deep ? "border-aqua bg-aqua text-aqua" : "border-tide bg-tide text-tide"}`}
+            className={`relative mt-2 size-6 rounded-full border-2 ${deep ? "border-cyan bg-cyan text-cyan" : "border-tide bg-tide text-tide"}`}
           />
           <div data-step-text>
             <h3 className="display text-[clamp(2rem,3.6vw,3.25rem)]">{s.title}</h3>

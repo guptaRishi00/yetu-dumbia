@@ -57,7 +57,7 @@ export function Hero() {
 
   return (
     <section ref={root} className="hero-screen relative overflow-hidden">
-      {/* Soft aqua glow behind the portrait: brand colour, not decoration for its own sake. */}
+      {/* Soft cyan glow behind the portrait: brand colour, not decoration for its own sake. */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-40 right-[-10%] size-[46rem] rounded-full bg-[radial-gradient(closest-side,rgb(186_252_255/0.55),transparent)]"
@@ -109,7 +109,7 @@ export function Hero() {
           <div
             data-hero-seal
             aria-hidden="true"
-            className="absolute -bottom-8 -left-6 lg:bottom-8 grid size-32 place-items-center rounded-full bg-deep text-aqua shadow-xl md:-left-12 md:size-40"
+            className="absolute -bottom-8 -left-6 lg:bottom-8 grid size-32 place-items-center rounded-full bg-deep text-cyan shadow-xl md:-left-12 md:size-40"
           >
             <svg data-seal-text viewBox="0 0 100 100" className="absolute inset-2">
               <defs>

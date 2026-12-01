@@ -7,7 +7,7 @@ import { BookButton } from "@/components/site/Buttons";
 export function FinalCta() {
   return (
     <section aria-labelledby="final-title" className="on-deep relative overflow-hidden bg-deep py-28 text-paper md:py-44">
-      <OpenPath className="pointer-events-none absolute inset-0 size-full text-aqua/35" />
+      <OpenPath className="pointer-events-none absolute inset-0 size-full text-cyan/35" />
       <Reveal className="shell relative flex flex-col items-center text-center">
         <h2 id="final-title" className="display text-[clamp(2.75rem,7vw,6.5rem)]">
           <Line>Step off the cycle.</Line>
@@ -20,7 +20,7 @@ export function FinalCta() {
         </p>
         <div data-reveal className="mt-11">
           <Magnetic>
-            <BookButton tone="aqua" />
+            <BookButton tone="cyan" />
           </Magnetic>
         </div>
       </Reveal>

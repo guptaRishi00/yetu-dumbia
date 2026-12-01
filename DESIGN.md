@@ -15,13 +15,15 @@ Dials: variance 7, motion 7, density 3.
 
 - Palette after talkspace.com (user, 2026-11-30): calm green-teal `tide` #005c65 + pastels.
 - Colour roles: `ink` text, `slate` secondary text (on white/tint bands only; `ink/80` on pastel
-  cards), `paper` page, `mist` mint-wash band, `blush` peach band, `butter` butter band (Home Intro),
+  cards), `paper` page, `mist` mint-wash band (Program FAQ, Contact FAQ, CheckIn), `butter` butter band (Home Intro, Program Myths),
   `tide` the ONE accent (buttons, links, highlighted words), `deep` dark bands, `deep-raised` raised
-  surfaces on deep, `aqua` mint highlight on deep, `foam` secondary text on deep.
-- Pastel cards (Talkspace pattern): `aqua` / `butter` / `rose` / `sky` / `blush` fills, ink text,
-  no shadow; rotate tones so neighbours differ (Home Pillars). Butter on white needs a hairline ring.
+  surfaces on deep, `cyan` (the logo colour) highlight on deep, `foam` secondary text on deep, `ice` pale
+  logo-cyan fill (#c4f5f8). The mint `aqua` was removed (user, 2026-12-01).
+- Pastel cards (Talkspace pattern): `ice` / `butter` / `foam` / `mist` fills, ink text,
+  no shadow; rotate tones so neighbours differ (Home Pillars). No pink, purple or blue tones (user,
+  2026-12-01): `rose`, `lilac`, `sky`, the peach `blush` and the mint `aqua` were removed. Butter on white needs a hairline ring.
   Never white text on a pastel.
-- Photo cards (user, 2026-12-01): Program cycle cards = photo fills the card, the same mint fade rises under
+- Photo cards (user, 2026-12-01): Program cycle cards = photo fills the card, the same pale `ice` fade rises under
   the dark label on every card. Home testimonials = the person's photo fills the top 56% (face clear) and
   only its bottom third fades, into a colour sampled from that photo's bottom edge (`tint` in lib/site.ts,
   mid-greys deepened 15%), which is also the base under quote + name; `light` picks ink vs white text, all
@@ -30,8 +32,11 @@ Dials: variance 7, motion 7, density 3.
   Program framework panels = the step's photo (`stepPhotos`, Unsplash free) fills the panel under a deep-teal
   fade rising from the bottom (deep 0%, 92% at 30%, 45% at 62%, ~0 at the top) where title, text and path line
   sit; the sticky stack, scale and dim are unchanged.
+- Logo cyan `cyan` #01dee8 (user, 2026-12-01: the logo's main colour) is the tertiary accent, for hover and
+  small touches only: every button's rising hover fill (ink text on it 9.1:1, deep 6.3:1), the `link-draw`
+  underline (2px), text selection. 1.6:1 on paper, so never text or icons on light backgrounds.
 - Light page with deep-teal bands (our house pattern: light/dark bands). Put `on-deep` on every
-  deep section: it turns `.mark` aqua and focus rings aqua.
+  deep section: it turns `.mark` and focus rings the logo cyan.
 - Type: `display` / `h-section` (Bricolage Grotesque 600, tight), body Figtree. Highlight a word with
   `<span className="mark">`. No serif, no gradient text.
 - Radius, squared off (user, 2026-11-30): media and cards 6px (`--radius-media`, `--radius-card`),
@@ -51,16 +56,18 @@ Dials: variance 7, motion 7, density 3.
 
 ## About page (after talkspace.com's homepage, user 2026-11-30)
 
-- Hero: split screen, mint (`bg-aqua`) panel with greeting + 3-fact checklist + two CTAs on the left,
-  her cut-out seated portrait edge to edge on the right; one screen tall on desktop.
+- Hero: split screen, pale cyan (`bg-ice`) panel with greeting + 3-fact checklist + two CTAs on the left,
+  her whole cut-out seated portrait on the right (object-contain, sitting on the bottom edge, below the navbar,
+  no parallax; user 2026-12-01: cropped to fill it was huge and upscaled past its 800x1012 source); one screen
+  tall on desktop.
 - Story: four chapter photo cards (`storyPhotos`, Unsplash free), 22rem tall (28rem on phones); each fades
   into its own photo's colour (`tint`, sampled like the testimonials; light ones deepened) under a white title +
   88% white text, user 2026-12-01; beside a sticky portrait (Talkspace "How it works"). No scroll-pinned photo stack any more.
-- Belief: butter band, ScrollWords quote, "How I coach" as three pastel cards (rose / aqua / sky).
+- Belief: butter band, ScrollWords quote, "How I coach" as three pastel cards (foam / ice / mist).
 - Credentials: Talkspace "Meet the providers": outlined tide tags for certifications and
   qualifications, service rows, coaching-session photo on the right.
-- Faith leadership: mint-wash band, photo over an offset mint block, checklist, pastor quote card.
-- Closing: centred heading over two pastel choice cards (rose: discovery call, magnetic; sky: program).
+- Faith leadership: mint-wash band, photo over an offset ice block, checklist, pastor quote card.
+- Closing: centred heading over two pastel choice cards (butter with a hairline ring: discovery call, magnetic; ice: program).
 - Photos on desktop are capped by screen height (`lg:h-[min(..vh, ..rem)]`) so none runs past the fold.
 
 ## Components
@@ -73,7 +80,7 @@ Dials: variance 7, motion 7, density 3.
 
 - `components/site/Buttons.tsx`: `BookButton` (THE booking CTA, external scheduler, label
   "Book a discovery call" everywhere), `ProgramButton` ("Explore the program"), `LinkButton`.
-  Tones: primary, ghost, aqua (on deep), ghost-light (on deep). Don't invent other CTA labels for
+  Tones: primary, ghost, cyan (on deep; its hover fill is paper), ghost-light (on deep). Don't invent other CTA labels for
   the same intent.
 - `components/site/Icons.tsx`: ArrowRight, ArrowUpRight, Plus, Check, Cross, Menu. Icons sit inline
   with text, never inside circles or badges.
@@ -107,7 +114,7 @@ Every animation must say something (hierarchy, story, feedback). All of it runs 
 - `PathSteps`: vertical steps with a self-drawing line.
 - Program `Cycle` (redesigned 2026-12-01, the pinned ring looked empty/half-drawn): heading left + text right,
   five numbered photo step cards in a row (`cyclePhotos` in lib/site.ts, Unsplash free; colour fade rising
-  from the bottom under the dark-teal number + label: the same mint fade on every card), then the centred
+  from the bottom under the dark-teal number + label: the same ice fade on every card), then the centred
   verdict (the "Then it begins again" loop row was removed, user 2026-12-01); one scrubbed timeline, no pin,
   finished by the time the cards' bottom reaches 75% of the screen.
 - `Counter`, `Magnetic` (one per page, on the closing CTA).

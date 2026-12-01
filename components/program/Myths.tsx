@@ -5,7 +5,7 @@ import { program } from "@/lib/site";
 /** Myth vs reality on the warm band: four cards that turn over from the myth to the truth. */
 export function Myths() {
   return (
-    <section aria-labelledby="myths-title" className="bg-blush py-24 md:py-36">
+    <section aria-labelledby="myths-title" className="bg-butter py-24 md:py-36">
       <div className="shell">
         <Reveal className="grid grid-cols-1 gap-6 md:grid-cols-12 md:items-end md:gap-8">
           <h2 id="myths-title" className="h-section md:col-span-7">

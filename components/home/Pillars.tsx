@@ -5,7 +5,7 @@ import { BookButton } from "@/components/site/Buttons";
 import { pillars, wix } from "@/lib/site";
 
 /* Pastel card fills after talkspace.com (user, 2026-11-30): one per pillar, ink text on each. */
-const CARD_TONES = ["bg-aqua", "bg-butter", "bg-rose", "bg-sky"] as const;
+const CARD_TONES = ["bg-ice", "bg-butter", "bg-foam", "bg-mist"] as const;
 
 /* The section intro: the first panel of the pinned row on desktop, above the swipe row on phones. */
 function PillarsIntro({ className, titleId }: { className: string; titleId?: string }) {
@@ -23,7 +23,7 @@ function PillarsIntro({ className, titleId }: { className: string; titleId?: str
       </p>
       {/* lg: the panel is as tall as the cards, so mt-auto puts the button on their bottom line (user, 2026-11-30). */}
       <div data-reveal className="mt-8 lg:mt-auto">
-        <BookButton tone="aqua" />
+        <BookButton tone="cyan" />
       </div>
     </Reveal>
   );

@@ -27,7 +27,7 @@ export function FaithLeadership() {
           the button row's bottom (user, 2026-12-01). */}
       <div className="shell grid items-center gap-14 lg:grid-cols-12 lg:items-stretch lg:gap-16">
         <div className="relative pr-5 pb-5 md:pr-8 md:pb-8 lg:col-span-5 lg:flex lg:flex-col">
-          <div aria-hidden="true" className="absolute inset-0 top-5 left-5 rounded-[var(--radius-media)] bg-aqua md:top-8 md:left-8" />
+          <div aria-hidden="true" className="absolute inset-0 top-5 left-5 rounded-[var(--radius-media)] bg-ice md:top-8 md:left-8" />
           <div className="relative aspect-[4/5] overflow-hidden rounded-[var(--radius-media)] lg:aspect-auto lg:flex-1">
             <Parallax amount={8}>
               <Image

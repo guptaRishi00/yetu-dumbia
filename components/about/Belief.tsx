@@ -6,17 +6,17 @@ const principles = [
   {
     title: "The whole person",
     body: "Money, faith, relationships and culture shape each other. I coach all of you, not one corner of your life.",
-    tone: "bg-rose",
+    tone: "bg-foam",
   },
   {
     title: "Safety first",
     body: "Trauma-informed means we go at your pace. You decide what we look at, and when.",
-    tone: "bg-aqua",
+    tone: "bg-ice",
   },
   {
     title: "Purpose ahead",
     body: "We name what holds you back so it stops steering, then build toward the problem you were made to solve.",
-    tone: "bg-sky",
+    tone: "bg-mist",
   },
 ] as const;
 

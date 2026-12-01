@@ -7,7 +7,7 @@ import { Line, Reveal } from "@/components/motion/Reveal";
 export function ContactHero() {
   return (
     <section aria-labelledby="contact-title" className="relative overflow-hidden pt-32 pb-14 md:pt-44 md:pb-20">
-      {/* Soft aqua glow from her logo colour, as on the home hero. */}
+      {/* Soft cyan glow from her logo colour, as on the home hero. */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-48 right-[-14%] size-[40rem] rounded-full bg-[radial-gradient(closest-side,rgb(186_252_255/0.5),transparent)] md:size-[48rem]"

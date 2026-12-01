@@ -4,10 +4,10 @@ import { faqs } from "@/lib/site";
 /** "Is coaching the same as therapy?" and "Can I work with Yetu online?": the first two. */
 const ANSWERS = faqs.slice(0, 2);
 
-/** Two answers people want before they write, as plain Q&A rows on a blush band. */
+/** Two answers people want before they write, as plain Q&A rows on a mist band. */
 export function ContactFaq() {
   return (
-    <section aria-labelledby="contact-faq-title" className="bg-blush py-24 md:py-36">
+    <section aria-labelledby="contact-faq-title" className="bg-mist py-24 md:py-36">
       <div className="shell grid gap-12 lg:grid-cols-12 lg:gap-8">
         <Reveal className="lg:col-span-5">
           <h2 id="contact-faq-title" className="h-section">

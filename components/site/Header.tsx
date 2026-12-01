@@ -147,7 +147,7 @@ export function Header() {
                     data-menu-item
                     href={item.href}
                     aria-current={isActive(item.href) ? "page" : undefined}
-                    className="display block py-1 text-[clamp(2.75rem,12vw,4.5rem)] aria-[current=page]:text-aqua"
+                    className="display block py-1 text-[clamp(2.75rem,12vw,4.5rem)] aria-[current=page]:text-cyan"
                   >
                     {item.label}
                   </Link>
@@ -156,7 +156,7 @@ export function Header() {
             </ul>
           </nav>
           <div className="space-y-6">
-            <BookButton tone="aqua" className="w-full sm:w-auto" />
+            <BookButton tone="cyan" className="w-full sm:w-auto" />
             <p className="text-foam">
               <a className="link-draw" href={`mailto:${contact.email}`}>
                 {contact.email}

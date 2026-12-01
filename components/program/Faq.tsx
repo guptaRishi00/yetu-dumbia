@@ -11,7 +11,7 @@ export function Faq() {
   }));
 
   return (
-    <section aria-labelledby="faq-title" className="bg-blush py-24 md:py-36">
+    <section aria-labelledby="faq-title" className="bg-mist py-24 md:py-36">
       <div className="shell grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-8">
         <Reveal className="lg:col-span-4">
           <h2 id="faq-title" className="h-section">

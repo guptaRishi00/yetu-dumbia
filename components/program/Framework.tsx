@@ -86,7 +86,7 @@ export function Framework() {
               {/* Where this step sits on the path. */}
               <p aria-hidden="true" className="flex flex-wrap gap-x-5 gap-y-1 border-t border-white/12 pt-5 text-sm font-semibold">
                 {program.steps.map((t) => (
-                  <span key={t.title} className={t.title === s.title ? "text-aqua" : "text-foam/70"}>
+                  <span key={t.title} className={t.title === s.title ? "text-cyan" : "text-foam/70"}>
                     {t.title}
                   </span>
                 ))}

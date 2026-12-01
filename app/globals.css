@@ -5,8 +5,10 @@
  * Palette after talkspace.com (user, 2026-11-30): a calm green-teal (#005c65) for type,
  * buttons and dark bands, a mint wash, butter and soft pastel cards, mint as the accent on teal.
  * Roles: ink = text, tide = the brand teal (the one accent: buttons, links, highlights),
- * deep = dark teal bands, aqua = mint highlight on deep bands only, mist/blush/butter = light
- * band tints, rose/sky/aqua/butter/blush = pastel card fills (ink text on all of them).
+ * deep = dark teal bands, cyan (the logo colour) = highlight on deep bands and hover accent, mist/butter =
+ * light band tints, ice/butter/foam/mist = pastel card fills (ink text on all of them; no pink, purple,
+ * blue or mint-green tones: rose, blush, lilac, sky and the mint aqua removed, user 2026-12-01),
+ * cyan = the logo's colour as a tertiary hover accent (fills behind ink/deep text, lines, selection).
  * The hero's own code was left as it was; it picks these up through the shared tokens.
  */
 @theme {
@@ -14,17 +16,17 @@
   --color-slate: #4f6366; /* secondary text, 6.2:1 on paper; use ink/80 on pastel cards */
   --color-paper: #fbfcfc;
   --color-mist: #e1f0ee; /* mint wash */
-  --color-blush: #fad9ce; /* peach */
   --color-butter: #fdffdd;
-  --color-rose: #ffb8b2;
-  --color-sky: #b9ddff;
   --color-tide: #005c65; /* 7.7:1 with white */
   --color-tide-bright: #007a85; /* focus rings, 5.1:1 */
   --color-deep: #00474e;
   --color-deep-raised: #00555d;
   --color-abyss: #00363c; /* footer: one step darker than deep, so a deep closing band and the footer don't merge */
-  --color-aqua: #9deab2; /* mint: accent on deep (7.3:1) and a pastel card fill */
-  --color-foam: #b5ddd6; /* secondary text on deep, 7:1 */
+  --color-ice: #c4f5f8; /* the logo cyan 22% on white: pale fill (cards, About hero panel); replaced the mint aqua */
+  --color-foam: #b5ddd6; /* secondary text on deep, 7:1; also a soft green card fill */
+  /* The logo's cyan (user, 2026-12-01), tertiary: hover fills, link underlines, text selection. Only 1.6:1
+     on paper, so never text on light; behind ink 9.1:1, behind deep 6.3:1. */
+  --color-cyan: #01dee8;
 
   --font-display: var(--font-bricolage), "Segoe UI", system-ui, sans-serif;
   --font-sans: var(--font-figtree), "Segoe UI", system-ui, sans-serif;
@@ -58,8 +60,8 @@ body {
 }
 
 ::selection {
-  background: var(--color-tide);
-  color: var(--color-paper);
+  background: var(--color-cyan);
+  color: var(--color-ink);
 }
 
 :focus-visible {
@@ -67,7 +69,7 @@ body {
   outline-offset: 3px;
 }
 .on-deep :focus-visible {
-  outline-color: var(--color-aqua);
+  outline-color: var(--color-cyan);
 }
 
 /* ---------- Layout ---------- */
@@ -169,15 +171,17 @@ body {
   text-transform: uppercase;
 }
 
-/* The highlighted word(s) in a heading: the accent on light, aqua on deep. */
+/* The highlighted word(s) in a heading: the accent on light, the logo cyan on deep (6.3:1). */
 @utility mark {
   color: var(--color-tide);
 }
 .on-deep .mark {
-  color: var(--color-aqua);
+  color: var(--color-cyan);
 }
 
-/* ---------- Buttons (rectangles, 4px corners) ---------- */
+/* ---------- Buttons (rectangles, 4px corners) ----------
+   Every button's hover fill is the logo cyan rising from below (user, 2026-12-01), with dark text on it:
+   ink on light pages (9.1:1), deep on deep bands (6.3:1). */
 
 @utility btn {
   position: relative;
@@ -191,69 +195,57 @@ body {
   font-weight: 600;
   font-size: 1rem;
   line-height: 1;
-  overflow: hidden;
-  isolation: isolate;
+  /* The hover fill rises from below as a background layer of the button itself (--btn-fill, cyan by
+     default), so there is one rounded shape. It used to be a separate ::before layer over the button's own
+     fill: two anti-aliased rounded edges let the base colour show as a dark fringe / gap at the corners, and
+     inside a border its 4px radius missed the 2.5px inner curve (user, 2026-12-01). Paint-only, on a small
+     element. */
+  background-image: linear-gradient(var(--btn-fill, var(--color-cyan)), var(--btn-fill, var(--color-cyan)));
+  background-repeat: no-repeat;
+  background-position: bottom;
+  background-size: 100% 0%;
   transition:
     color 0.4s var(--ease-out-soft),
-    background-color 0.4s var(--ease-out-soft),
+    background-size 0.5s var(--ease-out-soft),
     border-color 0.4s var(--ease-out-soft),
     transform 0.2s var(--ease-out-soft);
+  &:hover {
+    background-size: 100% 100%;
+  }
   &:active {
     transform: scale(0.97);
-  }
-  /* A fill that rises from below on hover. */
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: inherit;
-    transform: translateY(101%);
-    transition: transform 0.5s var(--ease-out-soft);
-  }
-  &:hover::before {
-    transform: translateY(0);
   }
 }
 
 @utility btn-primary {
-  background: var(--color-tide);
+  background-color: var(--color-tide);
   color: var(--color-paper);
-  &::before {
-    background: var(--color-deep);
+  &:hover {
+    color: var(--color-ink);
   }
 }
 
 @utility btn-ghost {
   border: 1.5px solid currentColor;
   color: var(--color-ink);
-  &::before {
-    background: var(--color-ink);
-  }
   &:hover {
-    color: var(--color-paper);
-    border-color: var(--color-ink);
+    border-color: var(--color-cyan);
   }
 }
 
-/* On deep bands: aqua button with deep text (11.9:1). */
-@utility btn-aqua {
-  background: var(--color-aqua);
+/* On deep bands: logo-cyan button with deep text (6.3:1); its hover fill is paper, since cyan is its own colour. */
+@utility btn-cyan {
+  --btn-fill: var(--color-paper);
+  background-color: var(--color-cyan);
   color: var(--color-deep);
-  &::before {
-    background: var(--color-paper);
-  }
 }
 
 @utility btn-ghost-light {
   border: 1.5px solid rgb(255 255 255 / 0.55);
   color: var(--color-paper);
-  &::before {
-    background: var(--color-paper);
-  }
   &:hover {
     color: var(--color-deep);
-    border-color: var(--color-paper);
+    border-color: var(--color-cyan);
   }
 }
 
@@ -265,16 +257,17 @@ body {
   transform: translateX(4px);
 }
 
-/* Underline that draws from the left. */
+/* Underline that draws from the left, in the logo cyan (user, 2026-12-01; decoration only, the text keeps its
+   own colour). The current page keeps it drawn. */
 @utility link-draw {
-  background-image: linear-gradient(currentColor, currentColor);
-  background-size: 0% 1.5px;
+  background-image: linear-gradient(var(--color-cyan), var(--color-cyan));
+  background-size: 0% 2px;
   background-position: 0 100%;
   background-repeat: no-repeat;
   transition: background-size 0.5s var(--ease-out-soft);
   &:hover,
   &[aria-current="page"] {
-    background-size: 100% 1.5px;
+    background-size: 100% 2px;
   }
 }
 

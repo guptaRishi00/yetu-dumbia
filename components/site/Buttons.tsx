@@ -2,11 +2,11 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "@/components/site/Icons";
 import { BOOKING_LABEL, BOOKING_URL, PROGRAM_LABEL } from "@/lib/site";
 
-type Tone = "primary" | "ghost" | "aqua" | "ghost-light";
+type Tone = "primary" | "ghost" | "cyan" | "ghost-light";
 const tones: Record<Tone, string> = {
   primary: "btn btn-primary",
   ghost: "btn btn-ghost",
-  aqua: "btn btn-aqua",
+  cyan: "btn btn-cyan",
   "ghost-light": "btn btn-ghost-light",
 };
 
