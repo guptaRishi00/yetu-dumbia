@@ -42,6 +42,16 @@ export const photos = {
   lake: { id: "00af02_c97eaf680d7b4a2eaefaeb8a06366e44~mv2.jpg", alt: "A wooden jetty running out into a still lake at dusk" },
 } as const;
 
+/**
+ * Yetu's studio portraits, added by the user to /public (2026-12-03): used everywhere a photo of her appears
+ * except the Program hero, which keeps its Wix portrait (About hero = `seated`, Home hero = `standing`, user 2026-12-03). 640x640, light cream backdrop. Sizes are
+ * pre-built in public/_img (lib/imageLoader.ts BUILT).
+ */
+export const studioPhotos = {
+  seated: { src: "/yetu-1.png", alt: "Yetu Dumbia smiling, seated in a red chair" },
+  standing: { src: "/yetu-2.png", alt: "Yetu Dumbia smiling, one hand on her hip" },
+} as const;
+
 /** Unsplash photos chosen by the user (free licence), by direct URL. */
 export const unsplashPhotos = {
   /* Home "They said my accent..." moment (user, 2026-11-30). */

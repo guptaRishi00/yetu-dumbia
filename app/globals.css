@@ -202,15 +202,32 @@ body {
      element. */
   background-image: linear-gradient(var(--btn-fill, var(--color-cyan)), var(--btn-fill, var(--color-cyan)));
   background-repeat: no-repeat;
-  background-position: bottom;
-  background-size: 100% 0%;
+  /* The full fill overhangs the button by 1px on every side (the border-box clip trims it). Sized at exactly
+     100%, it was snapped to whole device pixels on fractional layouts (125% display scaling) and left a sliver
+     of the base colour showing along the bottom edge (user, 2026-12-03). */
+  background-position: left -1px bottom -1px;
+  background-size: calc(100% + 2px) 0%;
+  /* Lay the fill out under the border too: by default it stops at the 1.5px border's inner edge, and that
+     fractional-pixel seam let the band behind show through as a dark line under the fill (user, 2026-12-03). */
+  background-origin: border-box;
   transition:
     color 0.4s var(--ease-out-soft),
     background-size 0.5s var(--ease-out-soft),
+    background-color 0s,
     border-color 0.4s var(--ease-out-soft),
     transform 0.2s var(--ease-out-soft);
+  /* Once the fill has risen (0.45s), the base colour turns to the fill colour too, so nothing different is left
+     underneath to show at an edge or a soft corner pixel; on leaving it switches back at once, so the fill drops
+     away over the original colour again (user, 2026-12-03). */
   &:hover {
-    background-size: 100% 100%;
+    background-size: calc(100% + 2px) calc(100% + 2px);
+    background-color: var(--btn-fill, var(--color-cyan));
+    transition:
+      color 0.4s var(--ease-out-soft),
+      background-size 0.5s var(--ease-out-soft),
+      background-color 0s 0.45s,
+      border-color 0.4s var(--ease-out-soft),
+      transform 0.2s var(--ease-out-soft);
   }
   &:active {
     transform: scale(0.97);

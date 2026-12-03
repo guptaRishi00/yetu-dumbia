@@ -1,7 +1,6 @@
 import Image from "next/image";
-import { Parallax } from "@/components/motion/Parallax";
 import { Line, Reveal } from "@/components/motion/Reveal";
-import { photos, story, storyPhotos, wix } from "@/lib/site";
+import { story, storyPhotos, studioPhotos } from "@/lib/site";
 
 /**
  * Her story as four chapter cards, after talkspace.com's "How it works" (user, 2026-11-30), with one
@@ -68,16 +67,16 @@ export function StoryChapters() {
 
           <div className="order-first lg:order-none lg:col-span-5">
             <div className="relative aspect-[4/5] overflow-hidden rounded-[var(--radius-media)] bg-mist lg:sticky lg:top-28 lg:aspect-auto lg:h-[min(80vh,50rem)]">
-              <Parallax amount={6}>
-                {/* Decorative beside the chapters: the text carries the story. */}
-                <Image
-                  src={wix(photos.portraitMic.id, 1400, 1160)}
-                  alt=""
-                  fill
-                  sizes="(min-width: 1024px) 40vw, 100vw"
-                  className="object-cover object-[50%_45%]"
-                />
-              </Parallax>
+              {/* Decorative beside the chapters: the text carries the story. Top-aligned and still (no parallax):
+                  her hair nearly touches the photo's top edge, so the parallax zoom and drift cut her head off
+                  (user, 2026-12-03). */}
+              <Image
+                src={studioPhotos.standing.src}
+                alt=""
+                fill
+                sizes="(min-width: 1024px) 40vw, 100vw"
+                className="object-cover object-top"
+              />
             </div>
           </div>
         </div>

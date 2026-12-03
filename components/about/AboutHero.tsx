@@ -2,7 +2,7 @@ import Image from "next/image";
 import { Line, Reveal } from "@/components/motion/Reveal";
 import { BookButton, LinkButton } from "@/components/site/Buttons";
 import { Check } from "@/components/site/Icons";
-import { photos, wix } from "@/lib/site";
+import { studioPhotos } from "@/lib/site";
 
 /* Three plain facts from her credentials and numbers (lib/site.ts), as Talkspace's hero checklist. */
 const facts = [
@@ -14,9 +14,8 @@ const facts = [
 /**
  * About hero after talkspace.com's homepage hero (user, 2026-11-30): a split screen. The left
  * half is a pale cyan panel holding the greeting, a short checklist and the two actions; the right
- * half is her whole seated portrait, fitted and sitting on the bottom edge. Phones: the panel, then the photo under it.
- * Entrance: heading lines rise, the rest fades up (waits for the page curtain). The portrait stays
- * still (no parallax): it sits on the bottom edge, and a drift would lift it off.
+ * half is her studio portrait (yetu-1, user 2026-12-03), edge to edge. Phones: the panel, then the photo
+ * under it. Entrance: heading lines rise, the rest fades up (waits for the page curtain). No parallax.
  */
 export function AboutHero() {
   return (
@@ -50,19 +49,19 @@ export function AboutHero() {
         </Reveal>
       </div>
 
-      {/* The whole seated cut-out (800x1012 source), fitted inside the half and sitting on its bottom edge,
-          below the navbar (user, 2026-12-01: cropped to fill, the face was huge and upscaled past the source). */}
+      {/* Her studio portrait (yetu-1, user 2026-12-03) fills the half edge to edge. The square photo in a near-square
+          half loses only a sliver top and bottom, so the whole seated figure shows (2026-12-01: the old portrait,
+          cropped to fill, was a huge close-up). Its studio backdrop shades darker at the top, so it can't be fitted
+          inside the half without a visible edge. Top-aligned so her hair clears the 96px navbar. */}
       <div className="relative min-h-[32rem] overflow-hidden bg-mist md:min-h-[40rem] lg:min-h-0">
-        <div className="absolute inset-x-0 top-10 bottom-0 lg:top-28">
-          <Image
-            src={wix(photos.portraitSeated.id, 800, 1012)}
-            alt={photos.portraitSeated.alt}
-            fill
-            preload
-            sizes="(min-width: 1024px) 45vw, 90vw"
-            className="object-contain object-bottom"
-          />
-        </div>
+        <Image
+          src={studioPhotos.seated.src}
+          alt={studioPhotos.seated.alt}
+          fill
+          preload
+          sizes="(min-width: 1024px) 50vw, 100vw"
+          className="object-cover object-top"
+        />
       </div>
     </section>
   );

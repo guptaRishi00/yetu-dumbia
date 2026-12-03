@@ -16,7 +16,7 @@
 
 // Widths committed in public/_img for each file in BUILT (sharp, WebP q90, never enlarged).
 const WIDTHS = [384, 640, 1080];
-const BUILT = new Set(["/logo-main.png"]);
+const BUILT = new Set(["/logo-main.png", "/yetu-1.png", "/yetu-2.png"]);
 
 export default function imageLoader({
   src,

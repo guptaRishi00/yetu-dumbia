@@ -6,7 +6,7 @@ import { CURTAIN_OPEN } from "@/components/motion/PageTransition";
 import { Line, Reveal } from "@/components/motion/Reveal";
 import { BookButton, ProgramButton } from "@/components/site/Buttons";
 import { gsap, MOTION_OK } from "@/lib/motion";
-import { photos, wix } from "@/lib/site";
+import { studioPhotos } from "@/lib/site";
 
 /**
  * Asymmetric split hero. Entrance: the headline rises line by line while the arched portrait
@@ -93,14 +93,16 @@ export function Hero() {
             data-hero-frame
             className="hero-frame relative aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-[28px] lg:aspect-[7/8] xl:aspect-[5/4] xl:rounded-t-[calc(var(--hero-frame-w)/2)] xl:[--frame-ratio:1.25] bg-mist shadow-[0_40px_80px_-40px_rgb(6_47_66/0.45)]"
           >
-            <div data-hero-photo className="absolute inset-0">
+            {/* Her studio portrait (yetu-2, user 2026-12-03), top-aligned. The entrance zoom grows from the top
+                (origin-top): her hair is close to the photo's top edge, and a centred zoom would crop it. */}
+            <div data-hero-photo className="absolute inset-0 origin-top">
               <Image
-                src={wix(photos.portraitMic.id, 1500, 1550, "t")}
-                alt={photos.portraitMic.alt}
+                src={studioPhotos.standing.src}
+                alt={studioPhotos.standing.alt}
                 fill
                 priority
                 sizes="(min-width: 1280px) 52rem, (min-width: 1024px) 40vw, 90vw"
-                className="object-cover object-top xl:object-[50%_62%]"
+                className="object-cover object-top"
               />
             </div>
           </div>

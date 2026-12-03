@@ -51,15 +51,15 @@ Dials: variance 7, motion 7, density 3.
   content, copy on its left edge, photo on its right (user, 2026-11-30). Top padding `--hero-top` =
   clamp(8rem, 22dvh, 12rem); photo `lg:aspect-[7/8]` filling the height left. Badges on the photo
   (Home seal, Program note) sit inside its bottom edge on desktop, never below it (the hero clips).
-  Home hero from xl: a wide 5:4 arch (`xl:[--frame-ratio:1.25]`, top radius = half its width via
+  Home hero photo: her studio portrait yetu-2 (user, 2026-12-03), top-aligned, entrance zoom from the top (`origin-top`)
+  so her hair is never cropped. Home hero from xl: a wide 5:4 arch (`xl:[--frame-ratio:1.25]`, top radius = half its width via
   `--hero-frame-w`) so the photo outweighs the headline; title clamp(2.5rem, calc(5.2vw - 13px), 5.5rem) in two lines (largest that still fits beside the photo at 1280-1920) ("Ambition is the first step" kept on one line from lg), lede 38rem.
 
 ## About page (after talkspace.com's homepage, user 2026-11-30)
 
 - Hero: split screen, pale cyan (`bg-ice`) panel with greeting + 3-fact checklist + two CTAs on the left,
-  her whole cut-out seated portrait on the right (object-contain, sitting on the bottom edge, below the navbar,
-  no parallax; user 2026-12-01: cropped to fill it was huge and upscaled past its 800x1012 source); one screen
-  tall on desktop.
+  her studio portrait yetu-1 on the right, edge to edge and top-aligned so the whole seated figure shows (user
+  2026-12-03; the old Wix cut-out cropped to fill was a huge close-up); no parallax; one screen tall on desktop.
 - Story: four chapter photo cards (`storyPhotos`, Unsplash free), 22rem tall (28rem on phones); each fades
   into its own photo's colour (`tint`, sampled like the testimonials; light ones deepened) under a white title +
   88% white text, user 2026-12-01; beside a sticky portrait (Talkspace "How it works"). No scroll-pinned photo stack any more.
@@ -95,7 +95,7 @@ Dials: variance 7, motion 7, density 3.
   "Week 1-8" and the quiz's "Question N of 4" are content / progress and stay.
 - Images never use Vercel's optimiser (2026-12-01, same fix as Softexedge): `lib/imageLoader.ts` is the
   next/image loader. Wix and Unsplash resize on their own CDNs; local rasters must be in its `BUILT` set with
-  WebP sizes committed in `public/_img/<path>.<w>.webp` (384/640/1080; only the logo today), otherwise they
+  WebP sizes committed in `public/_img/<path>.<w>.webp` (384/640/1080; the logo and yetu-1/yetu-2), otherwise they
   are served as is. Never set `images.unoptimized` (phones would get full-size originals).
 - Content lives in `lib/site.ts`. Program copy there is PLACEHOLDER until Yetu sends the real course.
 

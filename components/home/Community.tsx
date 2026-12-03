@@ -3,7 +3,7 @@ import { Magnetic } from "@/components/motion/Magnetic";
 import { Parallax } from "@/components/motion/Parallax";
 import { Line, Reveal } from "@/components/motion/Reveal";
 import { BookButton } from "@/components/site/Buttons";
-import { photos, wix } from "@/lib/site";
+import { photos, studioPhotos, wix } from "@/lib/site";
 
 /** Closing invitation on deep teal: her community line, two photos drifting at different speeds. */
 export function Community() {
@@ -34,11 +34,10 @@ export function Community() {
               <Image src={wix(photos.session.id, 1000, 1200)} alt={photos.session.alt} fill sizes="(min-width: 1024px) 40vw, 66vw" className="object-cover" />
             </Parallax>
           </div>
-          {/* The portrait is a cut-out PNG (transparent background): the mist backing makes it a clear
-              rounded card instead of melting into the deep band. */}
+          {/* Her studio portrait (yetu-1, user 2026-12-03), framed on her face; the mist backing shows while it loads. */}
           <div className="absolute bottom-0 left-0 h-[58%] w-[50%] overflow-hidden rounded-[var(--radius-media)] border-[6px] border-deep bg-mist">
             <Parallax amount={8}>
-              <Image src={wix(photos.portraitDesk.id, 800, 900, "t")} alt={photos.portraitDesk.alt} fill sizes="(min-width: 1024px) 30vw, 50vw" className="object-cover object-top" />
+              <Image src={studioPhotos.seated.src} alt={studioPhotos.seated.alt} fill sizes="(min-width: 1024px) 30vw, 50vw" className="object-cover object-[50%_25%]" />
             </Parallax>
           </div>
         </div>
